@@ -1108,6 +1108,15 @@ sudo apt install winehq-stable=10.0.0.0~noble-1
 which wine && wine --version
 sudo apt-mark hold wine-stable-amd64 wine-stable-i386 wine-stable winehq-stable
 
+# mp4 track information
+mediainfo file.mp4
+# extract audio track
+ffmpeg -i file.mp4 -vn -c:a copy audio.m4a
+# extract video track
+ffmpeg -i file.mp4 -map 0:v -c copy video.mp4
+# merge audio and vidio tracks
+ffmpeg -i video.mp4 -i audio.m4a -c:v copy -c:a copy boy_boy.mp4
+
 
 
 #  █████╗ ████████╗ ██████╗ ███╗   ███╗███████╗██╗  ██╗
